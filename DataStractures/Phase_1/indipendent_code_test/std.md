@@ -28,6 +28,7 @@ We need both. Neither replaces the other.
 | `slice.split_at(i)`     | Split into two borrowed slices      |
 | `slice.split_at_mut(i)` | Split into two mutable slices       |
 
+
 ### **B. Vec operations**
 
 | Function                | Purpose                               |
@@ -46,6 +47,7 @@ We need both. Neither replaces the other.
 | `vec.drain(range)`      | Remove a range and yield its elements |
 | `vec.retain(predicate)` | Keep elements satisfying a condition  |
 | `vec.dedup()`           | Remove consecutive duplicates         |
+
 
 > `remove()` preserves the order of remaining elements, whereas `swap_remove()` doesn't.
 
@@ -76,21 +78,23 @@ This is another major area. Rust makes extensive use of iterators.
 
 | Function       | Purpose                                     |
 | -------------- | ------------------------------------------- |
-| `iter()`       | Iterate over references                     |
+| `iter()`       | Iterate over references                     | 
 | `iter_mut()`   | Iterate over mutable references             |
 | `into_iter()`  | Consume collection and yield owned elements |
 | `enumerate()`  | Add indices to iteration                    |
-| `zip()`        | Combine two iterators                       |
 | `rev()`        | Reverse iteration order                     |
 | `map()`        | Transform elements                          |
 | `filter()`     | Select matching elements                    |
 | `filter_map()` | Filter and transform                        |
-| `fold()`       | Accumulate a result                         |
-| `collect()`    | Build a collection from an iterator         |
+| Un-Used   |  |
+| ⬇️  |  |
 | `find()`       | Find first matching element                 |
 | `position()`   | Find matching element's index               |
 | `any()`        | Check whether any element matches           |
 | `all()`        | Check whether all elements match            |
+| `collect()`    | Build a collection from an iterator         |
+| `zip()`        | Combine two iterators                       |
+| `fold()`       | Accumulate a result                         |
 
 You should understand these particularly well:
 
