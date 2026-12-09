@@ -1,17 +1,19 @@
 use std::fmt::Debug;
 
-pub fn rev_2_pointers<T: Copy>(vec: &mut [T]) {
+/// G: Isntead of Vec<T> => can use [T]
+///  - more generic -> Arr, String, Vec.
+pub fn rev_2_pointers<T: Copy>(vec: &mut Vec<T>) {
     if vec.is_empty() || vec.len() < 2 {
         return;
     }
     let mut se: (usize, usize) = (0, vec.len() - 1);
     while se.0 < se.1 {
-        let x = vec[se.0];
-        vec[se.0] = vec[se.1];
-        vec[se.1] = x;
+        // let x = vec[se.0];
+        // vec[se.0] = vec[se.1];
+        // vec[se.1] = x;
 
         // Y: OR
-        // vec.swap(se.0, se.1);
+        vec.swap(se.0, se.1);
         se.0 += 1;
         se.1 -= 1;
     }
@@ -50,7 +52,7 @@ pub fn left_rotation_one_pos<T: Copy>(vec: &mut [T]) {
     vec[last] = start;
 }
 
-pub fn right_rotation_one<T: Copy>(vec: &mut Vec<T>) {
+pub fn right_rotation_one<T: Copy>(vec: &mut [T]) {
     if vec.is_empty() || vec.len() < 2 {
         return;
     }
@@ -61,13 +63,13 @@ pub fn right_rotation_one<T: Copy>(vec: &mut Vec<T>) {
     vec[0] = last;
 }
 
-pub fn left_rotation_by_k_num_griddy1<T: Copy>(vec: &mut Vec<T>, k: usize) {
+pub fn left_rotation_by_k_num_griddy1<T: Copy>(vec: &mut [T], k: usize) {
     if vec.is_empty() || vec.len() < 2 {
         return;
     }
-    fn rotate<T: Copy>(vec: &mut Vec<T>) {
+    fn rotate<T: Copy>(vec: &mut [T]) {
         let start = vec[0];
-        let mut last = vec.len() - 1;
+        let last = vec.len() - 1;
         for i in 1..=last {
             vec[i - 1] = vec[i];
         }
@@ -82,7 +84,7 @@ pub fn left_rotation_by_k_num_griddy1<T: Copy>(vec: &mut Vec<T>, k: usize) {
 /// | transfer|>󱞤
 ///   x <-------y and so on             |             |
 ///                               y<------z + <-------|
-pub fn right_rotation_by_k_greedy_2<T: Copy + Debug>(vec: &mut Vec<T>, k: usize) {
+pub fn right_rotation_by_k_greedy_2<T: Copy + Debug>(vec: &mut [T], k: usize) {
     if vec.is_empty() || vec.len() < 2 {
         return;
     }
@@ -104,7 +106,7 @@ pub fn right_rotation_by_k_greedy_2<T: Copy + Debug>(vec: &mut Vec<T>, k: usize)
     }
 }
 
-pub fn rotation_by_3_reversal_with_direction<T: Copy>(vec: &mut Vec<T>, k: usize, is_right: bool) {
+pub fn rotation_by_3_reversal_with_direction<T: Copy>(vec: &mut [T], k: usize, is_right: bool) {
     if vec.is_empty() || vec.len() < 2 {
         return;
     }
